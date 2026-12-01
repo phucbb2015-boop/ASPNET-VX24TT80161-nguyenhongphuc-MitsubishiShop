@@ -11,7 +11,17 @@
 
 ## Cấu trúc thư mục
 
-- `setup/`: tập tin cài đặt chương trình và dữ liệu thử (đang cập nhật)
-- `src/`: mã nguồn chương trình (đang cập nhật)
-- `thesis/doc/`: báo cáo đồ án dạng Word (.doc/.docx) (đang cập nhật)
+- `setup/`: hướng dẫn cài đặt và chạy chương trình
+- `src/`: mã nguồn chương trình (ASP.NET Core MVC, .NET 8, EF Core, SQL Server, Identity)
+- `thesis/doc/`: báo cáo đồ án dạng Word
 - `thesis/pdf/`: báo cáo đồ án dạng PDF
+
+## Chạy chương trình (Windows)
+
+1. Cài Visual Studio 2022 (workload ASP.NET and web development), .NET 8 SDK và SQL Server LocalDB.
+2. Mở `src/MitsubishiUsedCars.csproj`, chạy `dotnet restore` trong thư mục `src`.
+3. Đặt mật khẩu tài khoản Admin bằng biến môi trường rồi chạy (PowerShell):
+   `$env:AdminPassword = "<mật khẩu mạnh>"; dotnet run`
+4. Mở địa chỉ localhost được in ra. Tài khoản Admin: `admin@example.test`. Database tự tạo khi chạy lần đầu (EnsureCreated) kèm 2 xe mẫu.
+
+Chi tiết xem `setup/HuongDanCaiDat.md`. Dữ liệu mẫu chỉ mang tính minh họa.
