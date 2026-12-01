@@ -1,0 +1,2 @@
+@model List<YeuCau>
+<h1>Quản lý yêu cầu</h1><table>@foreach(var x in Model){<tr><td>@x.Xe?.TenPhienBan</td><td>@x.Loai</td><td>@x.TrangThai</td><td>@if(x.TrangThai=="Chờ xử lý"){<form asp-action="Status" asp-route-id="@x.Id" method="post"><select name="status"><option>Đã xác nhận</option><option>Từ chối</option></select><button>Lưu</button></form>}</td></tr>}</table>

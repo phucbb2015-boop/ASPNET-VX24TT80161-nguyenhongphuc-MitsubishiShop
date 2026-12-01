@@ -1,0 +1,2 @@
+@model PhienBanXe
+<h1>Cập nhật xe</h1><form asp-action="Edit" method="post"><div asp-validation-summary="All"></div><input asp-for="Id" type="hidden"><label>Tên xe<input asp-for="TenPhienBan"></label><label>Năm<input asp-for="NamSanXuat"></label><label>ODO<input asp-for="OdoKm"></label><label>Giá<input asp-for="GiaNiemYet"></label><label>Màu<input asp-for="MauSac"></label><label>Hiển thị<input asp-for="HienThi"></label><label>Còn xe<input asp-for="ConXe"></label><button>Lưu</button></form>

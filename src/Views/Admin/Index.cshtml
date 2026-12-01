@@ -1,0 +1,2 @@
+@model List<PhienBanXe>
+<h1>Quản lý xe</h1><a asp-action="Edit">Thêm xe</a> | <a asp-action="Requests">Quản lý yêu cầu</a><table>@foreach(var x in Model){<tr><td>@x.TenPhienBan</td><td>@x.GiaNiemYet</td><td><a asp-action="Edit" asp-route-id="@x.Id">Sửa</a></td></tr>}</table>
