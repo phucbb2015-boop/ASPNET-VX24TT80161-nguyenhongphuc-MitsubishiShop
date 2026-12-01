@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Liên hệ";
+}
+
+<div class="container">
+    <h1 class="tieu-de-trang">Liên hệ</h1>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <ul class="list-unstyled fs-5">
+                <li class="mb-3"><i class="bi bi-geo-alt text-danger"></i> Showroom minh họa: Vĩnh Long</li>
+                <li class="mb-3"><i class="bi bi-telephone text-danger"></i> Hotline: 0900 000 000</li>
+                <li class="mb-3"><i class="bi bi-envelope text-danger"></i> lienhe@mitsubishishop.local</li>
+                <li class="mb-3"><i class="bi bi-clock text-danger"></i> 8:00 - 18:00, Thứ 2 - Chủ nhật</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm"><div class="card-body">
+                <h5>Bạn cần tư vấn về một chiếc xe?</h5>
+                <p>Hãy chọn xe trong danh sách và bấm <strong>Nhận báo giá</strong>, nhân viên sẽ liên hệ lại với bạn.</p>
+                <a asp-controller="Xe" asp-action="Index" class="btn btn-danger">Xem xe đang bán</a>
+            </div></div>
+        </div>
+    </div>
+</div>

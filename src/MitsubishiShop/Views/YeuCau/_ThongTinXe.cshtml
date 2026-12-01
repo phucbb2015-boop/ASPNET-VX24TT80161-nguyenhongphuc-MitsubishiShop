@@ -1,0 +1,17 @@
+@model PhienBanXe
+
+<div class="card shadow-sm mb-3">
+    <div class="row g-0">
+        <div class="col-4">
+            <img src="@Model.AnhDaiDien" class="img-fluid rounded-start h-100 object-fit-cover bg-light" alt="@Model.TenPhienBan" />
+        </div>
+        <div class="col-8">
+            <div class="card-body py-2">
+                <div class="small text-muted">@Model.DongXe?.TenDongXe</div>
+                <h5 class="card-title mb-1">@Model.TenDayDu</h5>
+                <div class="small text-muted">@DinhDang.Km(Model.OdoKm) · @Model.MauSac · @Model.SoCho chỗ</div>
+                <div class="gia mt-1">@DinhDang.Tien(Model.GiaNiemYet)</div>
+            </div>
+        </div>
+    </div>
+</div>

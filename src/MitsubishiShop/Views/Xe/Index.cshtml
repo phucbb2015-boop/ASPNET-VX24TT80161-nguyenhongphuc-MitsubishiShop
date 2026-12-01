@@ -1,0 +1,103 @@
+@model DanhSachXeViewModel
+@{
+    ViewData["Title"] = "Xe đang bán";
+    var tenDong = Model.DongXes.FirstOrDefault(d => d.Id == Model.DongXeId)?.TenDongXe;
+}
+
+<div class="container">
+    <h1 class="tieu-de-trang">@(tenDong == null ? "Xe Mitsubishi đã qua sử dụng" : $"Mitsubishi {tenDong} đã qua sử dụng")</h1>
+
+    <div class="row g-4">
+        <aside class="col-lg-3">
+            <form asp-action="Index" method="get" class="card card-body shadow-sm bo-loc">
+                <h6 class="fw-bold"><i class="bi bi-funnel"></i> Bộ lọc</h6>
+
+                <label class="form-label small mt-2" for="tuKhoa">Từ khóa</label>
+                <input id="tuKhoa" name="tuKhoa" value="@Model.TuKhoa" class="form-control form-control-sm" placeholder="Tên xe, màu..." />
+
+                <label class="form-label small mt-2" for="dongXeId">Dòng xe</label>
+                <select id="dongXeId" name="dongXeId" class="form-select form-select-sm">
+                    <option value="">Tất cả</option>
+                    @foreach (var d in Model.DongXes)
+                    {
+                        <!option value="@d.Id" selected="@(d.Id == Model.DongXeId)">@d.TenDongXe</!option>
+                    }
+                </select>
+
+                <label class="form-label small mt-2">Giá (triệu đồng)</label>
+                <div class="input-group input-group-sm">
+                    <input name="giaTu" type="number" min="0" value="@Model.GiaTu" class="form-control" placeholder="Từ" />
+                    <input name="giaDen" type="number" min="0" value="@Model.GiaDen" class="form-control" placeholder="Đến" />
+                </div>
+
+                <label class="form-label small mt-2" for="namTu">Năm sản xuất từ</label>
+                <input id="namTu" name="namTu" type="number" min="1990" max="2100" value="@Model.NamTu" class="form-control form-control-sm" placeholder="Ví dụ: 2021" />
+
+                <label class="form-label small mt-2" for="odoToiDa">ODO tối đa (km)</label>
+                <input id="odoToiDa" name="odoToiDa" type="number" min="0" step="1000" value="@Model.OdoToiDa" class="form-control form-control-sm" placeholder="Ví dụ: 30000" />
+
+                <input type="hidden" name="sapXep" value="@Model.SapXep" />
+                <button type="submit" class="btn btn-danger btn-sm mt-3"><i class="bi bi-search"></i> Lọc xe</button>
+                <a asp-action="Index" class="btn btn-link btn-sm text-secondary">Xóa bộ lọc</a>
+            </form>
+        </aside>
+
+        <section class="col-lg-9">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <span class="text-muted">Tìm thấy <strong>@Model.TongSo</strong> xe</span>
+                <form asp-action="Index" method="get" class="d-flex align-items-center gap-2">
+                    <input type="hidden" name="tuKhoa" value="@Model.TuKhoa" />
+                    <input type="hidden" name="dongXeId" value="@Model.DongXeId" />
+                    <input type="hidden" name="giaTu" value="@Model.GiaTu" />
+                    <input type="hidden" name="giaDen" value="@Model.GiaDen" />
+                    <input type="hidden" name="namTu" value="@Model.NamTu" />
+                    <input type="hidden" name="odoToiDa" value="@Model.OdoToiDa" />
+                    <label class="small text-nowrap" for="sapXep">Sắp xếp</label>
+                    <select id="sapXep" name="sapXep" class="form-select form-select-sm" onchange="this.form.submit()">
+                        <!option value="gia-tang" selected="@(Model.SapXep == "gia-tang")">Giá thấp đến cao</!option>
+                        <!option value="gia-giam" selected="@(Model.SapXep == "gia-giam")">Giá cao đến thấp</!option>
+                        <!option value="nam-moi" selected="@(Model.SapXep == "nam-moi")">Năm sản xuất mới nhất</!option>
+                        <!option value="odo-thap" selected="@(Model.SapXep == "odo-thap")">ODO thấp nhất</!option>
+                    </select>
+                </form>
+            </div>
+
+            @if (!Model.DanhSach.Any())
+            {
+                <div class="alert alert-light border text-center py-5">
+                    <i class="bi bi-car-front fs-1 text-muted"></i>
+                    <p class="mb-0 mt-2">Không có xe phù hợp với bộ lọc. Bạn thử nới rộng điều kiện tìm kiếm nhé.</p>
+                </div>
+            }
+            else
+            {
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4">
+                    @foreach (var xe in Model.DanhSach)
+                    {
+                        <div class="col"><partial name="_TheXe" model="xe" /></div>
+                    }
+                </div>
+            }
+
+            @if (Model.TongTrang > 1)
+            {
+                <nav class="mt-4" aria-label="Phân trang">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item @(Model.Trang <= 1 ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" asp-all-route-data="Model.ThamSo(Model.Trang - 1)">&laquo;</a>
+                        </li>
+                        @for (var i = 1; i <= Model.TongTrang; i++)
+                        {
+                            <li class="page-item @(i == Model.Trang ? "active" : "")">
+                                <a class="page-link" asp-action="Index" asp-all-route-data="Model.ThamSo(i)">@i</a>
+                            </li>
+                        }
+                        <li class="page-item @(Model.Trang >= Model.TongTrang ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" asp-all-route-data="Model.ThamSo(Model.Trang + 1)">&raquo;</a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+        </section>
+    </div>
+</div>

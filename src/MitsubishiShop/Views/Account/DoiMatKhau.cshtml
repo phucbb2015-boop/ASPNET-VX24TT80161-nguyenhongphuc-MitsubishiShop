@@ -1,0 +1,39 @@
+@model DoiMatKhauViewModel
+@{
+    ViewData["Title"] = "Đổi mật khẩu";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <h1 class="tieu-de-trang">Đổi mật khẩu</h1>
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form asp-action="DoiMatKhau" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+                        <div class="mb-3">
+                            <label asp-for="MatKhauCu" class="form-label"></label>
+                            <input asp-for="MatKhauCu" class="form-control" autocomplete="current-password" />
+                            <span asp-validation-for="MatKhauCu" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="MatKhauMoi" class="form-label"></label>
+                            <input asp-for="MatKhauMoi" class="form-control" autocomplete="new-password" />
+                            <span asp-validation-for="MatKhauMoi" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="XacNhanMatKhau" class="form-label"></label>
+                            <input asp-for="XacNhanMatKhau" class="form-control" autocomplete="new-password" />
+                            <span asp-validation-for="XacNhanMatKhau" class="text-danger small"></span>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100">Đổi mật khẩu</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

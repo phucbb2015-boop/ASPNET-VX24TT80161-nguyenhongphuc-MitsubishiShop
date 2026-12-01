@@ -1,0 +1,119 @@
+@model TrangChuViewModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="banner text-white mb-5">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1 class="display-5 fw-bold">Xe Mitsubishi đã qua sử dụng<br />chất lượng, minh bạch</h1>
+                <p class="lead">Mỗi xe đều có đầy đủ thông tin năm sản xuất, ODO, tình trạng và bảo hành. Đặt xe, đăng ký lái thử và nhận báo giá ngay trên website.</p>
+                <a asp-controller="Xe" asp-action="Index" class="btn btn-light btn-lg me-2"><i class="bi bi-search"></i> Xem xe đang bán</a>
+                <a asp-controller="YeuCau" asp-action="LaiThu" class="btn btn-outline-light btn-lg"><i class="bi bi-calendar-check"></i> Đăng ký lái thử</a>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block text-center">
+                <img src="~/images/xe/xpander.svg" alt="Minh họa xe" class="img-fluid banner-img" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <form asp-controller="Xe" asp-action="Index" method="get" class="card card-body shadow-sm mb-5 tim-nhanh">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small">Tìm theo tên xe</label>
+                <input name="tuKhoa" class="form-control" placeholder="Ví dụ: Xpander, Triton..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small">Dòng xe</label>
+                <select name="dongXeId" class="form-select">
+                    <option value="">Tất cả</option>
+                    @foreach (var d in Model.DongXes)
+                    {
+                        <option value="@d.Id">@d.TenDongXe</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small">Giá tối đa</label>
+                <select name="giaDen" class="form-select">
+                    <option value="">Không giới hạn</option>
+                    <option value="400">Dưới 400 triệu</option>
+                    <option value="600">Dưới 600 triệu</option>
+                    <option value="800">Dưới 800 triệu</option>
+                    <option value="1000">Dưới 1 tỷ</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-danger"><i class="bi bi-search"></i> Tìm xe</button>
+            </div>
+        </div>
+    </form>
+
+    <h2 class="tieu-de-muc">Dòng xe</h2>
+    <div class="d-flex flex-wrap gap-2 mb-5">
+        @foreach (var d in Model.DongXes)
+        {
+            <a asp-controller="Xe" asp-action="Index" asp-route-dongXeId="@d.Id" class="btn btn-outline-dark">@d.TenDongXe</a>
+        }
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+        <h2 class="tieu-de-muc">Xe mới đăng bán</h2>
+        <a asp-controller="Xe" asp-action="Index" class="link-danger">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 mb-5">
+        @foreach (var xe in Model.XeMoi)
+        {
+            <div class="col"><partial name="_TheXe" model="xe" /></div>
+        }
+    </div>
+
+    @if (Model.KhuyenMais.Any())
+    {
+        <h2 class="tieu-de-muc">Khuyến mãi đang diễn ra</h2>
+        <div class="row g-4 mb-5">
+            @foreach (var km in Model.KhuyenMais)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 border-danger">
+                        <div class="card-body">
+                            <h5 class="card-title text-danger"><i class="bi bi-gift"></i> @km.TieuDe</h5>
+                            <p class="small text-muted mb-2">Đến hết @DinhDang.Ngay(km.KetThuc)</p>
+                            <p class="card-text small">@km.NoiDung</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="row g-4 mb-5 dich-vu">
+        <div class="col-md-3"><div class="p-3 text-center"><i class="bi bi-shield-check fs-1 text-danger"></i><h6 class="mt-2">Kiểm tra 176 hạng mục</h6></div></div>
+        <div class="col-md-3"><div class="p-3 text-center"><i class="bi bi-tools fs-1 text-danger"></i><h6 class="mt-2">Bảo hành, bảo dưỡng</h6></div></div>
+        <div class="col-md-3"><div class="p-3 text-center"><i class="bi bi-cash-coin fs-1 text-danger"></i><h6 class="mt-2">Hỗ trợ tài chính</h6></div></div>
+        <div class="col-md-3"><div class="p-3 text-center"><i class="bi bi-file-earmark-text fs-1 text-danger"></i><h6 class="mt-2">Hỗ trợ sang tên</h6></div></div>
+    </div>
+
+    @if (Model.TinTucs.Any())
+    {
+        <h2 class="tieu-de-muc">Tin tức</h2>
+        <div class="row g-4">
+            @foreach (var t in Model.TinTucs)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="small text-muted mb-1">@DinhDang.Ngay(t.NgayDang)</div>
+                            <h6 class="card-title">
+                                <a asp-controller="TinTuc" asp-action="ChiTiet" asp-route-id="@t.Id" class="text-dark text-decoration-none">@t.TieuDe</a>
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

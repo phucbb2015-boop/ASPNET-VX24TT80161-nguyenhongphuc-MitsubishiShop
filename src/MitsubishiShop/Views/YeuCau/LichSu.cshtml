@@ -1,0 +1,106 @@
+@model LichSuYeuCauViewModel
+@{
+    ViewData["Title"] = "Lịch sử yêu cầu";
+}
+
+<div class="container">
+    <h1 class="tieu-de-trang">Lịch sử yêu cầu</h1>
+
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-datxe" type="button" role="tab">Đặt xe (@Model.DatXes.Count)</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-laithu" type="button" role="tab">Lái thử (@Model.LaiThus.Count)</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-baogia" type="button" role="tab">Báo giá (@Model.BaoGias.Count)</button>
+        </li>
+    </ul>
+
+    <div class="tab-content border border-top-0 bg-white p-3 rounded-bottom">
+        <div class="tab-pane fade show active" id="tab-datxe" role="tabpanel">
+            @if (!Model.DatXes.Any())
+            {
+                <p class="text-muted mb-0">Bạn chưa có yêu cầu đặt xe nào.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>Mã</th><th>Xe</th><th>Giá tham khảo</th><th>Ngày gửi</th><th>Trạng thái</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var d in Model.DatXes)
+                            {
+                                <tr>
+                                    <td><a asp-action="ChiTietDatXe" asp-route-id="@d.Id">@DinhDang.MaYeuCau(LoaiYeuCau.DatXe, d.Id)</a></td>
+                                    <td>@d.PhienBanXe?.TenDayDu</td>
+                                    <td>@DinhDang.Tien(d.GiaThamKhao)</td>
+                                    <td>@DinhDang.NgayGio(d.NgayTao)</td>
+                                    <td><span class="badge @d.TrangThai.MauBadge()">@d.TrangThai.TenHienThi()</span></td>
+                                    <td><partial name="_NutHuy" model="new NutHuyViewModel(LoaiYeuCau.DatXe, d.Id, d.TrangThai)" /></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <div class="tab-pane fade" id="tab-laithu" role="tabpanel">
+            @if (!Model.LaiThus.Any())
+            {
+                <p class="text-muted mb-0">Bạn chưa có lịch lái thử nào.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>Mã</th><th>Xe</th><th>Thời gian hẹn</th><th>Ngày gửi</th><th>Trạng thái</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var l in Model.LaiThus)
+                            {
+                                <tr>
+                                    <td>@DinhDang.MaYeuCau(LoaiYeuCau.LaiThu, l.Id)</td>
+                                    <td>@l.PhienBanXe?.TenDayDu</td>
+                                    <td>@DinhDang.NgayGio(l.NgayHen)</td>
+                                    <td>@DinhDang.NgayGio(l.NgayTao)</td>
+                                    <td><span class="badge @l.TrangThai.MauBadge()">@l.TrangThai.TenHienThi()</span></td>
+                                    <td><partial name="_NutHuy" model="new NutHuyViewModel(LoaiYeuCau.LaiThu, l.Id, l.TrangThai)" /></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <div class="tab-pane fade" id="tab-baogia" role="tabpanel">
+            @if (!Model.BaoGias.Any())
+            {
+                <p class="text-muted mb-0">Bạn chưa có yêu cầu báo giá nào.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>Mã</th><th>Xe</th><th>Nội dung</th><th>Giá tư vấn</th><th>Trạng thái</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var b in Model.BaoGias)
+                            {
+                                <tr>
+                                    <td>@DinhDang.MaYeuCau(LoaiYeuCau.BaoGia, b.Id)</td>
+                                    <td>@b.PhienBanXe?.TenDayDu</td>
+                                    <td class="small">@b.NoiDung</td>
+                                    <td>@DinhDang.Tien(b.GiaTuVan)</td>
+                                    <td><span class="badge @b.TrangThai.MauBadge()">@b.TrangThai.TenHienThi()</span></td>
+                                    <td><partial name="_NutHuy" model="new NutHuyViewModel(LoaiYeuCau.BaoGia, b.Id, b.TrangThai)" /></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

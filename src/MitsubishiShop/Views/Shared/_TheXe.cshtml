@@ -1,0 +1,27 @@
+@model PhienBanXe
+
+<div class="card the-xe h-100 shadow-sm">
+    <a asp-controller="Xe" asp-action="ChiTiet" asp-route-id="@Model.Id" class="position-relative d-block">
+        <img src="@Model.AnhDaiDien" class="card-img-top" alt="@Model.TenPhienBan" loading="lazy" />
+        @if (!Model.ConXe)
+        {
+            <span class="badge bg-secondary position-absolute top-0 start-0 m-2">Đã bán</span>
+        }
+        <span class="badge bg-dark position-absolute top-0 end-0 m-2">@Model.NamSanXuat</span>
+    </a>
+    <div class="card-body d-flex flex-column">
+        <div class="small text-muted">@Model.DongXe?.TenDongXe</div>
+        <h5 class="card-title mb-1">
+            <a asp-controller="Xe" asp-action="ChiTiet" asp-route-id="@Model.Id" class="text-decoration-none text-dark">@Model.TenPhienBan</a>
+        </h5>
+        <ul class="list-inline small text-muted mb-2">
+            <li class="list-inline-item"><i class="bi bi-speedometer2"></i> @DinhDang.Km(Model.OdoKm)</li>
+            <li class="list-inline-item"><i class="bi bi-palette"></i> @Model.MauSac</li>
+            <li class="list-inline-item"><i class="bi bi-people"></i> @Model.SoCho chỗ</li>
+        </ul>
+        <div class="gia mt-auto">@DinhDang.Tien(Model.GiaNiemYet)</div>
+    </div>
+    <div class="card-footer bg-white border-0 pt-0 pb-3">
+        <a asp-controller="Xe" asp-action="ChiTiet" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-sm w-100">Xem chi tiết</a>
+    </div>
+</div>

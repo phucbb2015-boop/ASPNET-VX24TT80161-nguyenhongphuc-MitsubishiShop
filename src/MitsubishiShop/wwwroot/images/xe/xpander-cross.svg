@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Ảnh minh họa Xpander Cross">
+  <rect width="640" height="400" fill="#ffe8d9"/>
+  <ellipse cx="320" cy="300" rx="250" ry="18" fill="#000" opacity=".12"/>
+  <path d="M70 255 L95 205 Q110 185 150 180 L210 172 L265 120 Q280 108 305 108 L420 108 Q445 108 462 122 L520 175 L560 185 Q585 192 590 215 L595 255 Q595 275 575 275 L90 275 Q70 275 70 255Z" fill="#e8590c" stroke="#333" stroke-width="3"/>
+  <path d="M232 172 L278 128 Q286 120 300 120 L350 120 L350 172Z" fill="#cfe3ef" stroke="#333" stroke-width="2"/>
+  <path d="M362 120 L418 120 Q434 120 446 131 L490 172 L362 172Z" fill="#cfe3ef" stroke="#333" stroke-width="2"/>
+  <rect x="300" y="190" width="26" height="6" rx="3" fill="#333"/>
+  <rect x="420" y="190" width="26" height="6" rx="3" fill="#333"/>
+  <path d="M560 205 L588 212 L586 228 L560 224Z" fill="#ffd43b" stroke="#333" stroke-width="2"/>
+  <path d="M76 225 L98 222 L96 240 L74 242Z" fill="#fa5252" stroke="#333" stroke-width="2"/>
+  <circle cx="170" cy="275" r="42" fill="#222"/><circle cx="170" cy="275" r="20" fill="#adb5bd"/>
+  <circle cx="490" cy="275" r="42" fill="#222"/><circle cx="490" cy="275" r="20" fill="#adb5bd"/>
+  <text x="320" y="360" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#333">Xpander Cross</text>
+  <text x="320" y="60" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#666">Ảnh minh họa</text>
+</svg>

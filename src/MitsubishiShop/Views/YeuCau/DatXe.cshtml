@@ -1,0 +1,44 @@
+@model DatXeViewModel
+@{
+    ViewData["Title"] = "Đặt xe";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h1 class="tieu-de-trang">Gửi yêu cầu đặt xe</h1>
+            <partial name="_ThongTinXe" model="Model.Xe" />
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form asp-action="DatXe" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+                        <input type="hidden" asp-for="XeId" />
+                        <div class="mb-3">
+                            <label asp-for="GhiChu" class="form-label"></label>
+                            <textarea asp-for="GhiChu" class="form-control" rows="4" maxlength="500"
+                                      placeholder="Ví dụ: thời gian có thể đến xem xe, nhu cầu trả góp..."></textarea>
+                            <span asp-validation-for="GhiChu" class="text-danger small"></span>
+                        </div>
+                        <div class="alert alert-warning small">
+                            <i class="bi bi-info-circle"></i>
+                            Giá tham khảo được lưu theo giá niêm yết tại thời điểm gửi. Nhân viên sẽ liên hệ để xác nhận tình trạng xe.
+                            Yêu cầu đặt xe <strong>không phải</strong> hợp đồng mua bán hay thanh toán.
+                        </div>
+                        <div class="form-check mb-3">
+                            <input asp-for="DongYDieuKien" class="form-check-input" />
+                            <label asp-for="DongYDieuKien" class="form-check-label"></label>
+                            <div><span asp-validation-for="DongYDieuKien" class="text-danger small"></span></div>
+                        </div>
+                        <button type="submit" class="btn btn-danger"><i class="bi bi-send"></i> Gửi yêu cầu</button>
+                        <a asp-controller="Xe" asp-action="ChiTiet" asp-route-id="@Model.XeId" class="btn btn-link text-secondary">Quay lại</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

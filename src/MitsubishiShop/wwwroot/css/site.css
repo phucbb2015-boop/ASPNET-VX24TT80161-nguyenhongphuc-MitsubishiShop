@@ -1,0 +1,161 @@
+:root {
+    --mau-chinh: #c8102e;
+    --mau-chinh-dam: #9e0b23;
+    --mau-toi: #1d1d1f;
+}
+
+body {
+    background: #f6f6f7;
+    color: #222;
+}
+
+.topbar {
+    background: var(--mau-toi);
+    color: #ddd;
+}
+
+.bg-brand {
+    background: var(--mau-chinh) !important;
+}
+
+.footer-brand {
+    background: var(--mau-toi);
+}
+
+.btn-danger {
+    background: var(--mau-chinh);
+    border-color: var(--mau-chinh);
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+    background: var(--mau-chinh-dam);
+    border-color: var(--mau-chinh-dam);
+}
+
+.banner {
+    background: linear-gradient(120deg, #1d1d1f 0%, #3a0a12 55%, var(--mau-chinh) 100%);
+}
+
+.banner-img {
+    max-height: 260px;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .4));
+}
+
+.tim-nhanh {
+    margin-top: -4.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.tieu-de-trang {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 1rem 0 1.25rem;
+}
+
+.tieu-de-muc {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-left: .6rem;
+    border-left: 4px solid var(--mau-chinh);
+}
+
+.the-xe .card-img-top {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: #eceef1;
+}
+
+.the-xe {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.the-xe:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1.25rem rgba(0, 0, 0, .12) !important;
+}
+
+.gia {
+    color: var(--mau-chinh);
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.anh-chi-tiet {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.thong-so th {
+    width: 45%;
+    font-weight: 500;
+    color: #666;
+}
+
+.bo-loc {
+    position: sticky;
+    top: 1rem;
+}
+
+.dich-vu > div > div {
+    background: #fff;
+    border-radius: .5rem;
+    height: 100%;
+}
+
+/* Ẩn khung thông báo lỗi khi chưa có lỗi */
+.validation-summary-valid {
+    display: none;
+}
+
+.field-validation-error {
+    display: block;
+}
+
+.input-validation-error {
+    border-color: #dc3545;
+}
+
+/* Khu vực quản trị */
+.admin-sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: var(--mau-toi);
+}
+
+.admin-sidebar .nav-link {
+    color: #ccc;
+    border-radius: .375rem;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    color: #fff;
+    background: var(--mau-chinh);
+}
+
+.the-so-lieu .so {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.anh-nho {
+    width: 72px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: .25rem;
+    background: #eceef1;
+}
+
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .tim-nhanh {
+        margin-top: -2rem;
+    }
+}

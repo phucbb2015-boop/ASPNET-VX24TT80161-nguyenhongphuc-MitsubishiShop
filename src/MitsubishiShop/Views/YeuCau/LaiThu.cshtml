@@ -1,0 +1,40 @@
+@model LaiThuViewModel
+@{
+    ViewData["Title"] = "Đăng ký lái thử";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h1 class="tieu-de-trang">Đăng ký xem xe / lái thử</h1>
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form asp-action="LaiThu" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+                        <div class="mb-3">
+                            <label asp-for="XeId" class="form-label"></label>
+                            <select asp-for="XeId" asp-items="Model.DanhSachXe" class="form-select">
+                                <option value="0">-- Chọn xe --</option>
+                            </select>
+                            <span asp-validation-for="XeId" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="NgayHen" class="form-label"></label>
+                            <input asp-for="NgayHen" asp-format="{0:yyyy-MM-ddTHH:mm}" type="datetime-local" class="form-control" />
+                            <span asp-validation-for="NgayHen" class="text-danger small"></span>
+                            <div class="form-text">Giờ làm việc 8:00 - 18:00, nhận lịch trong vòng 60 ngày tới.</div>
+                        </div>
+                        <div class="alert alert-info small">
+                            <i class="bi bi-info-circle"></i> Lịch hẹn chỉ có hiệu lực sau khi showroom xác nhận. Bạn có thể theo dõi trạng thái trong mục Lịch sử yêu cầu.
+                        </div>
+                        <button type="submit" class="btn btn-danger"><i class="bi bi-calendar-check"></i> Gửi lịch hẹn</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

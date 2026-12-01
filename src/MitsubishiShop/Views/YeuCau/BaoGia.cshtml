@@ -1,0 +1,34 @@
+@model BaoGiaViewModel
+@{
+    ViewData["Title"] = "Nhận báo giá";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h1 class="tieu-de-trang">Yêu cầu báo giá</h1>
+            <partial name="_ThongTinXe" model="Model.Xe" />
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form asp-action="BaoGia" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+                        <input type="hidden" asp-for="XeId" />
+                        <div class="mb-3">
+                            <label asp-for="NoiDung" class="form-label"></label>
+                            <textarea asp-for="NoiDung" class="form-control" rows="4" maxlength="1000"
+                                      placeholder="Ví dụ: báo giá lăn bánh tại Vĩnh Long, hỗ trợ trả góp 70%..."></textarea>
+                            <span asp-validation-for="NoiDung" class="text-danger small"></span>
+                        </div>
+                        <button type="submit" class="btn btn-danger"><i class="bi bi-send"></i> Gửi yêu cầu báo giá</button>
+                        <a asp-controller="Xe" asp-action="ChiTiet" asp-route-id="@Model.XeId" class="btn btn-link text-secondary">Quay lại</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,17 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Có lỗi xảy ra";
+    var thongBao = Model.MaLoi switch
+    {
+        404 => "Không tìm thấy trang hoặc nội dung bạn yêu cầu.",
+        403 => "Bạn không có quyền truy cập nội dung này.",
+        400 => "Yêu cầu không hợp lệ.",
+        _ => "Đã có lỗi xảy ra. Vui lòng thử lại sau."
+    };
+}
+
+<div class="container text-center py-5">
+    <h1 class="display-1 fw-bold text-danger">@(Model.MaLoi?.ToString() ?? "Lỗi")</h1>
+    <p class="lead">@thongBao</p>
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-danger">Về trang chủ</a>
+</div>

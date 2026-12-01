@@ -1,0 +1,13 @@
+@model List<DongXe>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Xe đang bán</a>
+    <ul class="dropdown-menu">
+        <li><a class="dropdown-item fw-semibold" asp-area="" asp-controller="Xe" asp-action="Index">Tất cả xe</a></li>
+        <li><hr class="dropdown-divider" /></li>
+        @foreach (var d in Model)
+        {
+            <li><a class="dropdown-item" asp-area="" asp-controller="Xe" asp-action="Index" asp-route-dongXeId="@d.Id">@d.TenDongXe</a></li>
+        }
+    </ul>
+</li>

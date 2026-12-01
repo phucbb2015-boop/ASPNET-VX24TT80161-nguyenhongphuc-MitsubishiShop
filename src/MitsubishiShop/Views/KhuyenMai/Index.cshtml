@@ -1,0 +1,39 @@
+@model List<KhuyenMai>
+@{
+    ViewData["Title"] = "Khuyến mãi";
+    var bayGio = DateTime.Now;
+}
+
+<div class="container">
+    <h1 class="tieu-de-trang">Chương trình khuyến mãi</h1>
+    @if (!Model.Any())
+    {
+        <p class="text-muted">Hiện chưa có chương trình khuyến mãi.</p>
+    }
+    <div class="row g-4">
+        @foreach (var km in Model)
+        {
+            var dangDienRa = km.DangDienRa(bayGio);
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm @(dangDienRa ? "border-danger" : "")">
+                    <div class="card-body">
+                        <span class="badge @(dangDienRa ? "bg-danger" : "bg-secondary") mb-2">@(dangDienRa ? "Đang diễn ra" : "Sắp diễn ra")</span>
+                        <h5 class="card-title">@km.TieuDe</h5>
+                        <p class="small text-muted mb-2">Từ @DinhDang.Ngay(km.BatDau) đến @DinhDang.Ngay(km.KetThuc)</p>
+                        <p class="card-text">@DinhDang.NhieuDong(km.NoiDung)</p>
+                        @if (km.PhienBanXe != null && km.PhienBanXe.HienThi)
+                        {
+                            <a asp-controller="Xe" asp-action="ChiTiet" asp-route-id="@km.PhienBanXeId" class="btn btn-sm btn-outline-danger">
+                                Áp dụng cho: @km.PhienBanXe.TenDayDu
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="small text-muted">Áp dụng cho tất cả xe</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

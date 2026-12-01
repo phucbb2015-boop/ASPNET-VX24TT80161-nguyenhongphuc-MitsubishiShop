@@ -1,0 +1,11 @@
+@model TinTuc
+@{
+    ViewData["Title"] = Model.TieuDe;
+}
+
+<div class="container" style="max-width: 820px;">
+    <a asp-action="Index" class="link-secondary small"><i class="bi bi-arrow-left"></i> Tất cả tin tức</a>
+    <h1 class="h2 fw-bold mt-2">@Model.TieuDe</h1>
+    <div class="text-muted small mb-4"><i class="bi bi-calendar3"></i> @DinhDang.NgayGio(Model.NgayDang)</div>
+    <article class="fs-6 lh-lg">@DinhDang.NhieuDong(Model.NoiDung)</article>
+</div>

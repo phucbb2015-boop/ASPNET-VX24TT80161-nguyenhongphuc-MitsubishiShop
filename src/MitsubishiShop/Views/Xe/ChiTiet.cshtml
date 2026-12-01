@@ -1,0 +1,113 @@
+@model ChiTietXeViewModel
+@{
+    var xe = Model.Xe;
+    ViewData["Title"] = xe.TenDayDu;
+    var anhs = xe.HinhAnhs.OrderBy(h => h.ThuTu).ToList();
+}
+
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index">Xe đang bán</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index" asp-route-dongXeId="@xe.DongXeId">@xe.DongXe?.TenDongXe</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@xe.TenPhienBan</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            @if (anhs.Count > 1)
+            {
+                <div id="anhXe" class="carousel slide shadow-sm rounded overflow-hidden" data-bs-ride="false">
+                    <div class="carousel-inner bg-light">
+                        @for (var i = 0; i < anhs.Count; i++)
+                        {
+                            <div class="carousel-item @(i == 0 ? "active" : "")">
+                                <img src="@anhs[i].DuongDan" class="d-block w-100 anh-chi-tiet" alt="@xe.TenPhienBan - ảnh @(i + 1)" />
+                            </div>
+                        }
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#anhXe" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Ảnh trước</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#anhXe" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Ảnh sau</span>
+                    </button>
+                </div>
+            }
+            else
+            {
+                <img src="@xe.AnhDaiDien" class="img-fluid rounded shadow-sm w-100 anh-chi-tiet bg-light" alt="@xe.TenPhienBan" />
+            }
+        </div>
+
+        <div class="col-lg-5">
+            <div class="small text-muted">Mitsubishi @xe.DongXe?.TenDongXe</div>
+            <h1 class="h3 fw-bold">@xe.TenDayDu</h1>
+            <div class="gia fs-2 my-2">@DinhDang.Tien(xe.GiaNiemYet)</div>
+            @if (xe.ConXe)
+            {
+                <span class="badge bg-success mb-3">Còn xe</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary mb-3">Đã bán</span>
+            }
+
+            <table class="table table-sm thong-so">
+                <tbody>
+                    <tr><th>Năm sản xuất</th><td>@xe.NamSanXuat</td></tr>
+                    <tr><th>Số km đã đi (ODO)</th><td>@DinhDang.Km(xe.OdoKm)</td></tr>
+                    <tr><th>Màu sắc</th><td>@xe.MauSac</td></tr>
+                    <tr><th>Động cơ</th><td>@(xe.DongCo ?? "—")</td></tr>
+                    <tr><th>Hộp số</th><td>@(xe.HopSo ?? "—")</td></tr>
+                    <tr><th>Số chỗ</th><td>@xe.SoCho</td></tr>
+                    <tr><th>Xuất xứ</th><td>@(xe.XuatXu ?? "—")</td></tr>
+                    <tr><th>Tình trạng</th><td>@xe.TinhTrang</td></tr>
+                    <tr><th>Bảo hành</th><td>@(xe.BaoHanh ?? "—")</td></tr>
+                </tbody>
+            </table>
+
+            <div class="d-grid gap-2">
+                <a asp-controller="YeuCau" asp-action="BaoGia" asp-route-xeId="@xe.Id" class="btn btn-danger btn-lg"><i class="bi bi-tag"></i> Nhận báo giá</a>
+                @if (xe.ConXe)
+                {
+                    <div class="row g-2">
+                        <div class="col-6 d-grid"><a asp-controller="YeuCau" asp-action="DatXe" asp-route-xeId="@xe.Id" class="btn btn-outline-danger"><i class="bi bi-bag-check"></i> Đặt xe</a></div>
+                        <div class="col-6 d-grid"><a asp-controller="YeuCau" asp-action="LaiThu" asp-route-xeId="@xe.Id" class="btn btn-outline-dark"><i class="bi bi-calendar-check"></i> Hẹn lái thử</a></div>
+                    </div>
+                }
+            </div>
+            <p class="small text-muted mt-3">Thông tin xe mang tính tham khảo, cần nhân viên xác nhận trước khi giao dịch.</p>
+        </div>
+    </div>
+
+    @if (Model.KhuyenMais.Any())
+    {
+        <h2 class="tieu-de-muc mt-5">Khuyến mãi áp dụng</h2>
+        <div class="row g-3">
+            @foreach (var km in Model.KhuyenMais)
+            {
+                <div class="col-md-6">
+                    <div class="alert alert-danger mb-0">
+                        <strong><i class="bi bi-gift"></i> @km.TieuDe</strong>
+                        <div class="small">Từ @DinhDang.Ngay(km.BatDau) đến @DinhDang.Ngay(km.KetThuc)</div>
+                        <div class="small mt-1">@km.NoiDung</div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (Model.XeTuongTu.Any())
+    {
+        <h2 class="tieu-de-muc mt-5">Xe cùng dòng</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var x in Model.XeTuongTu)
+            {
+                <div class="col"><partial name="_TheXe" model="x" /></div>
+            }
+        </div>
+    }
+</div>

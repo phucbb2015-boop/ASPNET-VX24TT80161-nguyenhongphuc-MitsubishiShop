@@ -1,0 +1,11 @@
+@model NutHuyViewModel
+
+@if (Model.TrangThai == TrangThaiYeuCau.ChoXuLy)
+{
+    <form asp-controller="YeuCau" asp-action="Huy" method="post" class="d-inline"
+          onsubmit="return confirm('Bạn chắc chắn muốn hủy yêu cầu này?');">
+        <input type="hidden" name="loai" value="@Model.Loai" />
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-sm btn-outline-danger">Hủy</button>
+    </form>
+}
