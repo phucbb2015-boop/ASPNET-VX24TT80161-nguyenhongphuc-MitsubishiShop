@@ -1,0 +1,116 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Bảng điều khiển";
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="card the-so-lieu shadow-sm border-0"><div class="card-body">
+            <div class="text-muted small">Xe đang bán</div>
+            <div class="so">@Model.SoXeDangBan</div>
+            <div class="small text-muted">@Model.SoXeDaBan xe đã bán · @Model.SoDongXe dòng xe</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <a asp-controller="DatXe" asp-action="Index" asp-route-trangThai="ChoXuLy" class="text-decoration-none text-dark">
+            <div class="card the-so-lieu shadow-sm border-0 border-start border-4 border-warning"><div class="card-body">
+                <div class="text-muted small">Đặt xe chờ xử lý</div>
+                <div class="so">@Model.DatXeCho</div>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-6 col-xl-3">
+        <a asp-controller="LaiThu" asp-action="Index" asp-route-trangThai="ChoXuLy" class="text-decoration-none text-dark">
+            <div class="card the-so-lieu shadow-sm border-0 border-start border-4 border-info"><div class="card-body">
+                <div class="text-muted small">Lái thử chờ xác nhận</div>
+                <div class="so">@Model.LaiThuCho</div>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-6 col-xl-3">
+        <a asp-controller="BaoGia" asp-action="Index" asp-route-trangThai="ChoXuLy" class="text-decoration-none text-dark">
+            <div class="card the-so-lieu shadow-sm border-0 border-start border-4 border-danger"><div class="card-body">
+                <div class="text-muted small">Báo giá chờ xử lý</div>
+                <div class="so">@Model.BaoGiaCho</div>
+                <div class="small text-muted">@Model.SoKhachHang khách hàng</div>
+            </div></div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-7">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h6 class="fw-bold">Số yêu cầu theo trạng thái</h6>
+                <canvas id="bieuDoYeuCau" height="160"></canvas>
+                <p class="small text-muted mt-2 mb-0">Yêu cầu đặt xe là giữ chỗ, không được tính là doanh thu.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+                <h6 class="fw-bold">Lịch lái thử sắp tới</h6>
+                @if (!Model.LaiThuSapToi.Any())
+                {
+                    <p class="small text-muted mb-0">Chưa có lịch hẹn.</p>
+                }
+                <ul class="list-group list-group-flush">
+                    @foreach (var l in Model.LaiThuSapToi)
+                    {
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <span>
+                                <strong>@DinhDang.NgayGio(l.NgayHen)</strong><br />
+                                <span class="small text-muted">@l.User?.HoTen - @l.PhienBanXe?.TenPhienBan</span>
+                            </span>
+                            <span class="badge @l.TrangThai.MauBadge() align-self-center">@l.TrangThai.TenHienThi()</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="fw-bold">Yêu cầu đặt xe mới nhất</h6>
+                @if (!Model.DatXeMoi.Any())
+                {
+                    <p class="small text-muted mb-0">Chưa có yêu cầu.</p>
+                }
+                <ul class="list-group list-group-flush">
+                    @foreach (var d in Model.DatXeMoi)
+                    {
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <a asp-controller="DatXe" asp-action="XuLy" asp-route-id="@d.Id" class="text-decoration-none">
+                                @DinhDang.MaYeuCau(LoaiYeuCau.DatXe, d.Id)
+                                <span class="small text-muted d-block">@d.User?.HoTen - @d.PhienBanXe?.TenPhienBan</span>
+                            </a>
+                            <span class="badge @d.TrangThai.MauBadge() align-self-center">@d.TrangThai.TenHienThi()</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script>
+        new Chart(document.getElementById('bieuDoYeuCau'), {
+            type: 'bar',
+            data: {
+                labels: @Json.Serialize(Model.NhanTrangThai),
+                datasets: [
+                    { label: 'Đặt xe', data: @Json.Serialize(Model.SoDatXeTheoTrangThai), backgroundColor: '#c8102e' },
+                    { label: 'Lái thử', data: @Json.Serialize(Model.SoLaiThuTheoTrangThai), backgroundColor: '#495057' },
+                    { label: 'Báo giá', data: @Json.Serialize(Model.SoBaoGiaTheoTrangThai), backgroundColor: '#adb5bd' }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,42 @@
+@model XuLyLaiThuViewModel
+@{
+    var l = Model.LaiThu!;
+    ViewData["Title"] = "Xử lý lịch hẹn " + DinhDang.MaYeuCau(LoaiYeuCau.LaiThu, l.Id);
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="fw-bold">Thông tin lịch hẹn</h6>
+                <table class="table table-sm mb-0">
+                    <tbody>
+                        <tr><th style="width: 40%">Khách hàng</th><td>@l.User?.HoTen</td></tr>
+                        <tr><th>Email / Điện thoại</th><td>@l.User?.Email / @l.User?.PhoneNumber</td></tr>
+                        <tr><th>Xe</th><td>@l.PhienBanXe?.DongXe?.TenDongXe - @l.PhienBanXe?.TenDayDu</td></tr>
+                        <tr><th>Thời gian khách chọn</th><td>@DinhDang.NgayGio(l.NgayHen)</td></tr>
+                        <tr><th>Ngày gửi</th><td>@DinhDang.NgayGio(l.NgayTao)</td></tr>
+                        <tr><th>Trạng thái</th><td><span class="badge @l.TrangThai.MauBadge()">@l.TrangThai.TenHienThi()</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="fw-bold">Xác nhận / đổi lịch</h6>
+                <form asp-action="XuLy" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <label asp-for="NgayHen" class="form-label"></label>
+                    <input asp-for="NgayHen" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control mb-3" />
+                    <label asp-for="TrangThai" class="form-label"></label>
+                    <select asp-for="TrangThai" asp-items="Html.GetEnumSelectList<TrangThaiYeuCau>()" class="form-select mb-3"></select>
+                    <button type="submit" class="btn btn-danger">Lưu</button>
+                    <a asp-action="Index" class="btn btn-link text-secondary">Quay lại</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

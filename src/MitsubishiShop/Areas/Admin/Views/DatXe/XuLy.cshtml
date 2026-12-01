@@ -1,0 +1,47 @@
+@model XuLyDatXeViewModel
+@{
+    var d = Model.DatXe!;
+    ViewData["Title"] = "Xử lý yêu cầu " + DinhDang.MaYeuCau(LoaiYeuCau.DatXe, d.Id);
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="fw-bold">Thông tin yêu cầu</h6>
+                <table class="table table-sm mb-0">
+                    <tbody>
+                        <tr><th style="width: 40%">Khách hàng</th><td>@d.User?.HoTen</td></tr>
+                        <tr><th>Email / Điện thoại</th><td>@d.User?.Email / @d.User?.PhoneNumber</td></tr>
+                        <tr><th>Xe</th><td>@d.PhienBanXe?.DongXe?.TenDongXe - @d.PhienBanXe?.TenDayDu (#@d.PhienBanXeId)</td></tr>
+                        <tr><th>Tình trạng xe hiện tại</th><td>@(d.PhienBanXe?.ConXe == true ? "Còn xe" : "Đã bán")</td></tr>
+                        <tr><th>Giá tham khảo lúc gửi</th><td>@DinhDang.Tien(d.GiaThamKhao)</td></tr>
+                        <tr><th>Giá niêm yết hiện tại</th><td>@DinhDang.Tien(d.PhienBanXe?.GiaNiemYet)</td></tr>
+                        <tr><th>Ngày gửi</th><td>@DinhDang.NgayGio(d.NgayTao)</td></tr>
+                        <tr><th>Ghi chú</th><td>@(d.GhiChu ?? "—")</td></tr>
+                        <tr><th>Trạng thái</th><td><span class="badge @d.TrangThai.MauBadge()">@d.TrangThai.TenHienThi()</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="fw-bold">Cập nhật trạng thái</h6>
+                <form asp-action="XuLy" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <select asp-for="TrangThai" asp-items="Html.GetEnumSelectList<TrangThaiYeuCau>()" class="form-select mb-3"></select>
+                    <ul class="small text-muted ps-3">
+                        <li>Chờ xử lý → Đã xác nhận hoặc Từ chối</li>
+                        <li>Đã xác nhận → Hoàn tất (xe chuyển sang Đã bán) hoặc Từ chối</li>
+                        <li>Trạng thái Đã hủy do khách hàng thực hiện</li>
+                    </ul>
+                    <button type="submit" class="btn btn-danger">Lưu</button>
+                    <a asp-action="Index" class="btn btn-link text-secondary">Quay lại</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

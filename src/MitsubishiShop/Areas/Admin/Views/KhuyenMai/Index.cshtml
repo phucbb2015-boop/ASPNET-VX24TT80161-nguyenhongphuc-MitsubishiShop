@@ -1,0 +1,53 @@
+@model List<KhuyenMai>
+@{
+    ViewData["Title"] = "Khuyến mãi";
+    var bayGio = DateTime.Now;
+}
+
+<div class="mb-3">
+    <a asp-action="Tao" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Thêm khuyến mãi</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Tiêu đề</th><th>Áp dụng cho</th><th>Thời gian</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="5" class="text-center text-muted py-4">Chưa có chương trình khuyến mãi.</td></tr>
+                }
+                @foreach (var k in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@k.TieuDe</td>
+                        <td class="small">@(k.PhienBanXe?.TenDayDu ?? "Tất cả xe")</td>
+                        <td class="small">@DinhDang.Ngay(k.BatDau) - @DinhDang.Ngay(k.KetThuc)</td>
+                        <td>
+                            @if (k.DangDienRa(bayGio))
+                            {
+                                <span class="badge bg-success">Đang diễn ra</span>
+                            }
+                            else if (k.BatDau > bayGio)
+                            {
+                                <span class="badge bg-info text-dark">Sắp diễn ra</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Đã kết thúc</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Sua" asp-route-id="@k.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i> Sửa</a>
+                            <form asp-action="Xoa" asp-route-id="@k.Id" method="post" class="d-inline" data-xac-nhan="Xóa chương trình này?">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

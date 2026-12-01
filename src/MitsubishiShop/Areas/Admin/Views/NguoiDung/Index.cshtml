@@ -1,0 +1,69 @@
+@model List<NguoiDungViewModel>
+@{
+    ViewData["Title"] = "Người dùng";
+}
+
+<form asp-action="Index" method="get" class="d-flex gap-2 mb-3">
+    <input name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control form-control-sm" style="max-width: 300px" placeholder="Tên, email, số điện thoại" />
+    <button type="submit" class="btn btn-sm btn-outline-dark"><i class="bi bi-search"></i> Tìm</button>
+</form>
+
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Họ tên</th><th>Email</th><th>Điện thoại</th><th>Vai trò</th><th>Tình trạng</th><th class="text-end">Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@u.HoTen @if (u.LaToi) { <span class="badge bg-light text-dark border">Bạn</span> }</td>
+                        <td>@u.Email</td>
+                        <td>@u.SoDienThoai</td>
+                        <td>
+                            @if (u.LaAdmin)
+                            {
+                                <span class="badge bg-danger">Admin</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Khách hàng</span>
+                            }
+                        </td>
+                        <td>
+                            @if (u.BiKhoa)
+                            {
+                                <span class="badge bg-dark">Đã khóa</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Hoạt động</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            @if (u.LaAdmin)
+                            {
+                                <form asp-action="GoQuyenAdmin" asp-route-id="@u.Id" method="post" class="d-inline" data-xac-nhan="Gỡ quyền quản trị của @u.Email?">
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">Gỡ quyền Admin</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-action="CapQuyenAdmin" asp-route-id="@u.Id" method="post" class="d-inline" data-xac-nhan="Cấp quyền quản trị cho @u.Email?">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Cấp quyền Admin</button>
+                                </form>
+                            }
+                            @if (!u.LaToi)
+                            {
+                                <form asp-action="KhoaMoKhoa" asp-route-id="@u.Id" method="post" class="d-inline" data-xac-nhan="@(u.BiKhoa ? "Mở khóa" : "Khóa") tài khoản @u.Email?">
+                                    <button type="submit" class="btn btn-sm @(u.BiKhoa ? "btn-outline-success" : "btn-outline-dark")">@(u.BiKhoa ? "Mở khóa" : "Khóa")</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

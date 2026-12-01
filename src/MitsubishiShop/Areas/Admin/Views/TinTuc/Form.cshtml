@@ -1,0 +1,42 @@
+@model TinTuc
+@{
+    var laTaoMoi = Model.Id == 0;
+    ViewData["Title"] = laTaoMoi ? "Viết bài mới" : "Sửa bài viết";
+}
+
+<div class="card shadow-sm border-0" style="max-width: 900px;">
+    <div class="card-body">
+        <form asp-action="@(laTaoMoi ? "Tao" : "Sua")" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="mb-3">
+                <label asp-for="TieuDe" class="form-label"></label>
+                <input asp-for="TieuDe" class="form-control" />
+                <span asp-validation-for="TieuDe" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NoiDung" class="form-label"></label>
+                <textarea asp-for="NoiDung" class="form-control" rows="10"></textarea>
+                <div class="form-text">Nội dung dạng văn bản thường, xuống dòng sẽ được giữ nguyên khi hiển thị.</div>
+                <span asp-validation-for="NoiDung" class="text-danger small"></span>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="NgayDang" class="form-label"></label>
+                    <input asp-for="NgayDang" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="form-check form-switch">
+                        <input asp-for="HienThi" class="form-check-input" />
+                        <label asp-for="HienThi" class="form-check-label"></label>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-danger">Lưu</button>
+            <a asp-action="Index" class="btn btn-link text-secondary">Quay lại</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

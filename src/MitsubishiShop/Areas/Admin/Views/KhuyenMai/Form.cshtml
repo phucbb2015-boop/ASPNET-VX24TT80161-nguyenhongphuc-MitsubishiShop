@@ -1,0 +1,47 @@
+@model KhuyenMai
+@{
+    var laTaoMoi = Model.Id == 0;
+    ViewData["Title"] = laTaoMoi ? "Thêm khuyến mãi" : "Sửa khuyến mãi";
+}
+
+<div class="card shadow-sm border-0" style="max-width: 820px;">
+    <div class="card-body">
+        <form asp-action="@(laTaoMoi ? "Tao" : "Sua")" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="mb-3">
+                <label asp-for="TieuDe" class="form-label"></label>
+                <input asp-for="TieuDe" class="form-control" />
+                <span asp-validation-for="TieuDe" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="PhienBanXeId" class="form-label"></label>
+                <select asp-for="PhienBanXeId" asp-items="(List<SelectListItem>)ViewBag.DanhSachXe" class="form-select">
+                    <option value="">Tất cả xe</option>
+                </select>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="BatDau" class="form-label"></label>
+                    <input asp-for="BatDau" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+                    <span asp-validation-for="BatDau" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="KetThuc" class="form-label"></label>
+                    <input asp-for="KetThuc" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+                    <span asp-validation-for="KetThuc" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NoiDung" class="form-label"></label>
+                <textarea asp-for="NoiDung" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="NoiDung" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-danger">Lưu</button>
+            <a asp-action="Index" class="btn btn-link text-secondary">Quay lại</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,138 @@
+@model XeFormViewModel
+@{
+    var laTaoMoi = Model.Id == 0;
+    ViewData["Title"] = laTaoMoi ? "Thêm xe" : $"Sửa xe #{Model.Id}";
+}
+
+<form asp-action="@(laTaoMoi ? "Tao" : "Sua")" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+    <div class="row g-4">
+        <div class="col-xl-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-3">Thông tin xe</h6>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label asp-for="DongXeId" class="form-label"></label>
+                            <select asp-for="DongXeId" asp-items="Model.DanhSachDongXe" class="form-select">
+                                <option value="0">-- Chọn dòng xe --</option>
+                            </select>
+                            <span asp-validation-for="DongXeId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-8">
+                            <label asp-for="TenPhienBan" class="form-label"></label>
+                            <input asp-for="TenPhienBan" class="form-control" placeholder="Ví dụ: Xpander Premium 1.5L AT" />
+                            <span asp-validation-for="TenPhienBan" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="GiaNiemYet" class="form-label"></label>
+                            <input asp-for="GiaNiemYet" type="number" step="any" min="0" class="form-control" />
+                            <span asp-validation-for="GiaNiemYet" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="NamSanXuat" class="form-label"></label>
+                            <input asp-for="NamSanXuat" class="form-control" />
+                            <span asp-validation-for="NamSanXuat" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="OdoKm" class="form-label"></label>
+                            <input asp-for="OdoKm" class="form-control" />
+                            <span asp-validation-for="OdoKm" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="MauSac" class="form-label"></label>
+                            <input asp-for="MauSac" class="form-control" />
+                            <span asp-validation-for="MauSac" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="DongCo" class="form-label"></label>
+                            <input asp-for="DongCo" class="form-control" />
+                            <span asp-validation-for="DongCo" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="HopSo" class="form-label"></label>
+                            <input asp-for="HopSo" class="form-control" />
+                            <span asp-validation-for="HopSo" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="SoCho" class="form-label"></label>
+                            <input asp-for="SoCho" class="form-control" />
+                            <span asp-validation-for="SoCho" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-8">
+                            <label asp-for="XuatXu" class="form-label"></label>
+                            <input asp-for="XuatXu" class="form-control" />
+                            <span asp-validation-for="XuatXu" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="TinhTrang" class="form-label"></label>
+                            <input asp-for="TinhTrang" class="form-control" />
+                            <span asp-validation-for="TinhTrang" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="BaoHanh" class="form-label"></label>
+                            <input asp-for="BaoHanh" class="form-control" />
+                            <span asp-validation-for="BaoHanh" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-3">Trạng thái</h6>
+                    <div class="form-check form-switch mb-2">
+                        <input asp-for="ConXe" class="form-check-input" />
+                        <label asp-for="ConXe" class="form-check-label"></label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input asp-for="HienThi" class="form-check-input" />
+                        <label asp-for="HienThi" class="form-check-label"></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-3">Hình ảnh</h6>
+                    @if (Model.HinhAnhs.Any())
+                    {
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            @foreach (var h in Model.HinhAnhs)
+                            {
+                                <div class="text-center">
+                                    <img src="@h.DuongDan" class="anh-nho d-block mb-1" alt="Ảnh @h.ThuTu" />
+                                    <button type="submit" form="xoaAnh@(h.Id)" class="btn btn-link btn-sm text-danger p-0">Xóa</button>
+                                </div>
+                            }
+                        </div>
+                    }
+                    <label asp-for="AnhMoi" class="form-label small"></label>
+                    <input asp-for="AnhMoi" type="file" multiple accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm" data-xem-truoc="xemTruocAnh" />
+                    <div id="xemTruocAnh" class="mt-2"></div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-danger"><i class="bi bi-save"></i> Lưu</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại danh sách</a>
+                @if (!laTaoMoi && Model.HienThi)
+                {
+                    <a asp-area="" asp-controller="Xe" asp-action="ChiTiet" asp-route-id="@Model.Id" target="_blank" class="btn btn-link">Xem trên website <i class="bi bi-box-arrow-up-right"></i></a>
+                }
+            </div>
+        </div>
+    </div>
+</form>
+
+@* Các form xóa ảnh nằm ngoài form chính (HTML không cho lồng form) *@
+@foreach (var h in Model.HinhAnhs)
+{
+    <form id="xoaAnh@(h.Id)" asp-action="XoaAnh" asp-route-id="@h.Id" method="post" data-xac-nhan="Xóa ảnh này?"></form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,10 @@
+@model TrangThaiYeuCau?
+
+@* Ô chọn trạng thái dùng chung cho các trang danh sách yêu cầu *@
+<select name="trangThai" class="form-select form-select-sm">
+    <option value="">Tất cả trạng thái</option>
+    @foreach (var t in Enum.GetValues<TrangThaiYeuCau>())
+    {
+        <!option value="@t" selected="@(Model == t)">@t.TenHienThi()</!option>
+    }
+</select>

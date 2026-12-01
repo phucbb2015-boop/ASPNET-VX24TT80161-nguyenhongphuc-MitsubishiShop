@@ -1,0 +1,45 @@
+@model XuLyBaoGiaViewModel
+@{
+    var b = Model.BaoGia!;
+    ViewData["Title"] = "Xử lý báo giá " + DinhDang.MaYeuCau(LoaiYeuCau.BaoGia, b.Id);
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="fw-bold">Thông tin yêu cầu</h6>
+                <table class="table table-sm mb-0">
+                    <tbody>
+                        <tr><th style="width: 40%">Khách hàng</th><td>@b.User?.HoTen</td></tr>
+                        <tr><th>Email / Điện thoại</th><td>@b.User?.Email / @b.User?.PhoneNumber</td></tr>
+                        <tr><th>Xe</th><td>@b.PhienBanXe?.DongXe?.TenDongXe - @b.PhienBanXe?.TenDayDu</td></tr>
+                        <tr><th>Giá niêm yết</th><td>@DinhDang.Tien(b.PhienBanXe?.GiaNiemYet)</td></tr>
+                        <tr><th>Nội dung khách cần tư vấn</th><td>@(b.NoiDung ?? "—")</td></tr>
+                        <tr><th>Ngày gửi</th><td>@DinhDang.NgayGio(b.NgayTao)</td></tr>
+                        <tr><th>Trạng thái</th><td><span class="badge @b.TrangThai.MauBadge()">@b.TrangThai.TenHienThi()</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="fw-bold">Phản hồi báo giá</h6>
+                <form asp-action="XuLy" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <label asp-for="GiaTuVan" class="form-label"></label>
+                    <input asp-for="GiaTuVan" type="number" step="any" min="0" class="form-control" />
+                    <span asp-validation-for="GiaTuVan" class="text-danger small"></span>
+                    <label asp-for="TrangThai" class="form-label mt-3"></label>
+                    <select asp-for="TrangThai" asp-items="Html.GetEnumSelectList<TrangThaiYeuCau>()" class="form-select mb-3"></select>
+                    <p class="small text-muted">Chọn <strong>Hoàn tất</strong> khi đã gửi báo giá cho khách (cần nhập giá tư vấn).</p>
+                    <button type="submit" class="btn btn-danger">Lưu</button>
+                    <a asp-action="Index" class="btn btn-link text-secondary">Quay lại</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+@model List<DatXe>
+@{
+    ViewData["Title"] = "Yêu cầu đặt xe";
+}
+
+<form asp-action="Index" method="get" class="d-flex flex-wrap gap-2 mb-3">
+    <partial name="_LocTrangThai" model="(TrangThaiYeuCau?)ViewBag.TrangThai" />
+    <input name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control form-control-sm" style="max-width: 260px" placeholder="Tên, email, số điện thoại khách" />
+    <button type="submit" class="btn btn-sm btn-outline-dark"><i class="bi bi-funnel"></i> Lọc</button>
+</form>
+
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Mã</th><th>Khách hàng</th><th>Xe</th><th class="text-end">Giá tham khảo</th><th>Ngày gửi</th><th>Trạng thái</th><th></th></tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-4">Không có yêu cầu.</td></tr>
+                }
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td>@DinhDang.MaYeuCau(LoaiYeuCau.DatXe, d.Id)</td>
+                        <td>@d.User?.HoTen<div class="small text-muted">@d.User?.PhoneNumber</div></td>
+                        <td>@d.PhienBanXe?.TenDayDu</td>
+                        <td class="text-end">@DinhDang.Tien(d.GiaThamKhao)</td>
+                        <td class="small">@DinhDang.NgayGio(d.NgayTao)</td>
+                        <td><span class="badge @d.TrangThai.MauBadge()">@d.TrangThai.TenHienThi()</span></td>
+                        <td class="text-end"><a asp-action="XuLy" asp-route-id="@d.Id" class="btn btn-sm btn-outline-primary">Xử lý</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

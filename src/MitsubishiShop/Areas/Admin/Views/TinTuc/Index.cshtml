@@ -1,0 +1,47 @@
+@model List<TinTuc>
+@{
+    ViewData["Title"] = "Tin tức";
+}
+
+<div class="mb-3">
+    <a asp-action="Tao" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Viết bài mới</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Tiêu đề</th><th>Ngày đăng</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="4" class="text-center text-muted py-4">Chưa có bài viết.</td></tr>
+                }
+                @foreach (var t in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@t.TieuDe</td>
+                        <td class="small">@DinhDang.NgayGio(t.NgayDang)</td>
+                        <td>
+                            @if (t.HienThi)
+                            {
+                                <span class="badge bg-success">Hiển thị</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Ẩn</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Sua" asp-route-id="@t.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i> Sửa</a>
+                            <form asp-action="Xoa" asp-route-id="@t.Id" method="post" class="d-inline" data-xac-nhan="Xóa bài viết này?">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,82 @@
+@model List<PhienBanXe>
+@{
+    ViewData["Title"] = "Xe đăng bán";
+    var trang = (int)ViewBag.Trang;
+    var tongTrang = (int)ViewBag.TongTrang;
+}
+
+<div class="d-flex flex-wrap gap-2 justify-content-between mb-3">
+    <a asp-action="Tao" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Thêm xe</a>
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control form-control-sm" placeholder="Tên xe, màu..." />
+        <select name="dongXeId" asp-items="(List<SelectListItem>)ViewBag.DanhSachDongXe" class="form-select form-select-sm">
+            <option value="">Tất cả dòng xe</option>
+        </select>
+        <button type="submit" class="btn btn-sm btn-outline-dark"><i class="bi bi-search"></i></button>
+    </form>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th></th><th>Xe</th><th>Năm / ODO</th><th class="text-end">Giá niêm yết</th><th>Tồn kho</th><th>Hiển thị</th><th class="text-end">Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-4">Không có xe nào.</td></tr>
+                }
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <td><img src="@x.AnhDaiDien" class="anh-nho" alt="" /></td>
+                        <td>
+                            <div class="fw-semibold">@x.TenPhienBan</div>
+                            <div class="small text-muted">@x.DongXe?.TenDongXe · @x.MauSac · #@x.Id</div>
+                        </td>
+                        <td class="small">@x.NamSanXuat<br />@DinhDang.Km(x.OdoKm)</td>
+                        <td class="text-end">@DinhDang.Tien(x.GiaNiemYet)</td>
+                        <td>
+                            @if (x.ConXe)
+                            {
+                                <span class="badge bg-success">Còn xe</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Đã bán</span>
+                            }
+                        </td>
+                        <td>
+                            <form asp-action="AnHien" asp-route-id="@x.Id" method="post">
+                                <button type="submit" class="btn btn-sm @(x.HienThi ? "btn-success" : "btn-outline-secondary")" title="Bấm để đổi">
+                                    <i class="bi @(x.HienThi ? "bi-eye" : "bi-eye-slash")"></i> @(x.HienThi ? "Hiện" : "Ẩn")
+                                </button>
+                            </form>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Sua" asp-route-id="@x.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i> Sửa</a>
+                            <form asp-action="Xoa" asp-route-id="@x.Id" method="post" class="d-inline" data-xac-nhan="Xóa xe @x.TenPhienBan? Nếu xe đã có yêu cầu, hệ thống sẽ chỉ ẩn xe.">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (tongTrang > 1)
+{
+    <nav class="mt-3">
+        <ul class="pagination pagination-sm">
+            @for (var i = 1; i <= tongTrang; i++)
+            {
+                <li class="page-item @(i == trang ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-trang="@i" asp-route-tuKhoa="@((string?)ViewBag.TuKhoa)" asp-route-dongXeId="@(((int?)ViewBag.DongXeId)?.ToString())">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

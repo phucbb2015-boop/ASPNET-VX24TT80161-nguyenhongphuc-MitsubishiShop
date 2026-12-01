@@ -1,0 +1,32 @@
+@model DongXe
+@{
+    var laTaoMoi = Model.Id == 0;
+    ViewData["Title"] = laTaoMoi ? "Thêm dòng xe" : "Sửa dòng xe";
+}
+
+<div class="card shadow-sm border-0" style="max-width: 720px;">
+    <div class="card-body">
+        <form asp-action="@(laTaoMoi ? "Tao" : "Sua")" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="mb-3">
+                <label asp-for="TenDongXe" class="form-label"></label>
+                <input asp-for="TenDongXe" class="form-control" />
+                <span asp-validation-for="TenDongXe" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MoTa" class="form-label"></label>
+                <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="form-check form-switch mb-3">
+                <input asp-for="HienThi" class="form-check-input" />
+                <label asp-for="HienThi" class="form-check-label"></label>
+            </div>
+            <button type="submit" class="btn btn-danger">Lưu</button>
+            <a asp-action="Index" class="btn btn-link text-secondary">Quay lại</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
